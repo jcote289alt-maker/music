@@ -6,8 +6,7 @@
   <title>audio player</title>
 
   <!-- Cloudflare Turnstile -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-
+ 
   <style>
     /* === Core layout / theme === */
     * { box-sizing: border-box; }
@@ -162,17 +161,7 @@
 </head>
 <body>
   <!-- LOCK overlay with Cloudflare Turnstile -->
-  <div id="locked">
-    <div class="lock-box" role="dialog" aria-modal="true" aria-label="Verification required">
-      <h2>🔒 Security Verification Required</h2>
-      <div class="grecaptcha-wrap">
-        <div class="cf-turnstile"
-             data-sitekey="0x4AAAAAACBaQ0cKPewOPFOg"
-             data-callback="unlockSite">
-        </div>
-      </div>
-    </div>
-  </div>
+ 
 
   <!-- MAIN UI -->
   <div id="titleWrapper">
@@ -247,14 +236,7 @@
     });
 
     /* ============== Turnstile unlock ============== */
-    function unlockSite() {
-      const lock = document.getElementById("locked");
-      lock.classList.add("fade-out");
-      setTimeout(() => {
-        lock.style.display = "none";
-        document.body.style.overflow = "auto";
-      }, 900);
-    }
+
 
     /* ============== YouTube search & player ============== */
     const searchBtn = document.getElementById("search");
@@ -407,11 +389,7 @@
     searchBtn.addEventListener("click", () => {
       const q = queryInput.value.trim();
       if (!q) return;
-      const locked = document.getElementById("locked");
-      if (locked && locked.style.display !== "none") {
-        alert("Please verify with captcha first.");
-        return;
-      }
+     
       searchYouTube(q);
     });
 
