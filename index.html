@@ -319,8 +319,21 @@
       nowPlaying.textContent = `🎧 Now Playing: ${title} — ${channel}`;
 
       if (ytPlayer) {
-        ytPlayer.loadVideoById(videoId);
-      } else {
+
+    clearInterval(updateInterval);
+
+    isPaused = false;
+
+    ytPlayer.loadVideoById({
+        videoId: videoId,
+        startSeconds: 0
+    });
+
+    ytPlayer.playVideo();
+
+    pauseBtn.textContent = "⏸ Pause";
+
+} else {
         ytPlayer = new YT.Player("player", {
           height: "0", width: "0",
           videoId: videoId,
