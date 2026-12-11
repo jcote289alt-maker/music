@@ -37,7 +37,7 @@
       margin:0;
       max-width:1000px;
       padding:0 16px;
-      transition: color .18s ease, transform .18s ease;
+       transition: color .18s ease, transform .18s ease;
     }
     #mainTitle:hover { color: #bfaaff; transform: scale(1.01); }
     #titleQuote {
@@ -250,8 +250,19 @@
     const timeDisplay = document.getElementById("timeDisplay");
 
     let ytPlayer = null;
+    
     let isPaused = false;
     let updateInterval = null;
+// Chromebook media controls
+if ("mediaSession" in navigator) {
+    navigator.mediaSession.setActionHandler("play", () => {
+        if (ytPlayer) ytPlayer.playVideo();
+    });
+
+    navigator.mediaSession.setActionHandler("pause", () => {
+        if (ytPlayer) ytPlayer.pauseVideo();
+    });
+}
 
     async function searchYouTube(query) {
       resultsDiv.innerHTML = `<div style="color:#aaa;padding:12px">Searching for "${query}"…</div>`;
@@ -299,7 +310,13 @@
       seekBar.style.display = "block";
       timeDisplay.style.display = "flex";
       nowPlaying.textContent = `🎧 Now Playing: ${title} — ${channel}`;
-
+if ("mediaSession" in navigator && "MediaMetadata" in window) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+        title: title,
+        artist: channel,
+        album: "DSD256 Music Player"
+    });
+}
       if (ytPlayer) {
 
     clearInterval(updateInterval);
@@ -331,14 +348,23 @@
 
     function handleStateChange(event) {
       if (event.data === YT.PlayerState.PLAYING) {
+        if ("mediaSession" in navigator) {
+    navigator.mediaSession.playbackState = "playing";
+}
         startUpdatingSeekBar();
         isPaused = false;
         pauseBtn.textContent = "⏸ Pause";
       } else if (event.data === YT.PlayerState.PAUSED) {
+        if ("mediaSession" in navigator) {
+    navigator.mediaSession.playbackState = "paused";
+}
         clearInterval(updateInterval);
         isPaused = true;
         pauseBtn.textContent = "▶️ Resume";
       } else if (event.data === YT.PlayerState.ENDED) {
+        if ("mediaSession" in navigator) {
+    navigator.mediaSession.playbackState = "none";
+}
         clearInterval(updateInterval);
       }
     }
